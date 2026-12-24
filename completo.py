@@ -182,60 +182,8 @@ footer {visibility:hidden;}
 /* Keep semantic alert text paired with its native background, even with a light host theme. */
 [data-testid="stAlert"] [data-testid="stMarkdownContainer"] {color:inherit!important;}
 
-
-/* AG MOBILE FIX: contraste selectores y capas */
-/* Los selectores BaseWeb pueden heredar un fondo blanco del tema Cloud.
-   Fijamos el par fondo claro / texto oscuro en el control y sus descendientes. */
-.stApp [data-baseweb="select"] > div,
-.stApp [data-baseweb="select"] [role="combobox"] {
-    background-color: #f4f7f3 !important;
-    border-color: #c5d0c8 !important;
-    color: #172c23 !important;
-    color-scheme: light;
-}
-.stApp [data-baseweb="select"] :is(div, span, input, p) {
-    color: #172c23 !important;
-    -webkit-text-fill-color: #172c23 !important;
-}
-.stApp [data-baseweb="select"] input {
-    background-color: transparent !important;
-    caret-color: #172c23 !important;
-}
-.stApp [data-baseweb="select"] input::placeholder {
-    color: #51645b !important;
-    -webkit-text-fill-color: #51645b !important;
-}
-.stApp [data-baseweb="select"] svg {
-    color: #172c23 !important;
-}
-/* Opciones del desplegable (portal BaseWeb fuera de la app). */
-body [data-baseweb="popover"] [role="listbox"],
-body [data-baseweb="popover"] [data-baseweb="menu"] {
-    background: #f4f7f3 !important;
-    color: #172c23 !important;
-    color-scheme: light;
-}
-body [role="listbox"] [role="option"],
-body [role="listbox"] [role="option"] :is(div, span, p) {
-    color: #172c23 !important;
-    -webkit-text-fill-color: #172c23 !important;
-}
-body [data-baseweb="popover"] [role="option"] {
-    background-color: #f4f7f3 !important;
-}
-body [role="listbox"] [role="option"]:hover,
-body [role="listbox"] [role="option"][aria-selected="true"],
-body [role="listbox"] [role="option"][aria-focused="true"] {
-    background-color: #dbead8 !important;
-}
-
 </style>
 """, unsafe_allow_html=True)
-# AG SELECTORES V3: estilo independiente de Markdown y del tema del navegador.
-if hasattr(st, 'html'):
-    st.html('\n<style>\n/* AG SELECTORES V3 */\n/* Selección cerrada y texto editable. No afecta las etiquetas externas. */\nhtml body [data-testid="stSelectbox"] [data-baseweb="select"],\nhtml body [data-testid="stSelectbox"] [data-baseweb="select"] > div,\nhtml body [data-testid="stSelectbox"] > div:not([data-testid="stWidgetLabel"]) {\n  background-color: #f4f7f3 !important;\n  color: #172c23 !important;\n  color-scheme: light !important;\n  border-radius: 11px;\n}\nhtml body [data-testid="stSelectbox"] [data-baseweb="select"] > div * ,\nhtml body [data-testid="stSelectbox"] > div:not([data-testid="stWidgetLabel"]) *,\nhtml body [data-testid="stSelectbox"] [role="combobox"],\nhtml body [data-testid="stSelectbox"] [role="combobox"] * {\n  color: #172c23 !important;\n  -webkit-text-fill-color: #172c23 !important;\n  text-shadow: none !important;\n}\nhtml body [data-testid="stSelectbox"] [data-baseweb="select"] > div div {\n  background-color: transparent !important;\n}\nhtml body [data-testid="stSelectbox"] input {\n  background: transparent !important;\n  caret-color: #172c23 !important;\n}\nhtml body [data-testid="stSelectbox"] input::placeholder {\n  color: #52645a !important;\n  -webkit-text-fill-color: #52645a !important;\n}\n/* Lista BaseWeb, incluso cuando se abre en un portal separado. */\nhtml body [role="listbox"],\nhtml body [data-testid="stSelectboxVirtualDropdown"],\nhtml body [role="option"],\nhtml body [data-baseweb="popover"] [data-baseweb="menu"] {\n  background-color: #f4f7f3 !important;\n  color: #172c23 !important;\n  color-scheme: light !important;\n}\nhtml body [role="listbox"] *,\nhtml body [data-testid="stSelectboxVirtualDropdown"] *,\nhtml body [role="option"],\nhtml body [role="option"] *,\nhtml body [data-baseweb="popover"] [role="option"],\nhtml body [data-baseweb="popover"] [role="option"] *,\nhtml body [data-testid="stSelectboxVirtualDropdown"] [role="option"],\nhtml body [data-testid="stSelectboxVirtualDropdown"] [role="option"] *,\nhtml body [data-baseweb="popover"] [data-baseweb="menu"] * {\n  color: #172c23 !important;\n  -webkit-text-fill-color: #172c23 !important;\n  text-shadow: none !important;\n}\nhtml body [role="option"]:hover,\nhtml body [role="option"][aria-selected="true"],\nhtml body [role="option"][aria-focused="true"] {\n  background-color: #dbead8 !important;\n}\n</style>\n')
-else:
-    st.markdown('\n<style>\n/* AG SELECTORES V3 */\n/* Selección cerrada y texto editable. No afecta las etiquetas externas. */\nhtml body [data-testid="stSelectbox"] [data-baseweb="select"],\nhtml body [data-testid="stSelectbox"] [data-baseweb="select"] > div,\nhtml body [data-testid="stSelectbox"] > div:not([data-testid="stWidgetLabel"]) {\n  background-color: #f4f7f3 !important;\n  color: #172c23 !important;\n  color-scheme: light !important;\n  border-radius: 11px;\n}\nhtml body [data-testid="stSelectbox"] [data-baseweb="select"] > div * ,\nhtml body [data-testid="stSelectbox"] > div:not([data-testid="stWidgetLabel"]) *,\nhtml body [data-testid="stSelectbox"] [role="combobox"],\nhtml body [data-testid="stSelectbox"] [role="combobox"] * {\n  color: #172c23 !important;\n  -webkit-text-fill-color: #172c23 !important;\n  text-shadow: none !important;\n}\nhtml body [data-testid="stSelectbox"] [data-baseweb="select"] > div div {\n  background-color: transparent !important;\n}\nhtml body [data-testid="stSelectbox"] input {\n  background: transparent !important;\n  caret-color: #172c23 !important;\n}\nhtml body [data-testid="stSelectbox"] input::placeholder {\n  color: #52645a !important;\n  -webkit-text-fill-color: #52645a !important;\n}\n/* Lista BaseWeb, incluso cuando se abre en un portal separado. */\nhtml body [role="listbox"],\nhtml body [data-testid="stSelectboxVirtualDropdown"],\nhtml body [role="option"],\nhtml body [data-baseweb="popover"] [data-baseweb="menu"] {\n  background-color: #f4f7f3 !important;\n  color: #172c23 !important;\n  color-scheme: light !important;\n}\nhtml body [role="listbox"] *,\nhtml body [data-testid="stSelectboxVirtualDropdown"] *,\nhtml body [role="option"],\nhtml body [role="option"] *,\nhtml body [data-baseweb="popover"] [role="option"],\nhtml body [data-baseweb="popover"] [role="option"] *,\nhtml body [data-testid="stSelectboxVirtualDropdown"] [role="option"],\nhtml body [data-testid="stSelectboxVirtualDropdown"] [role="option"] *,\nhtml body [data-baseweb="popover"] [data-baseweb="menu"] * {\n  color: #172c23 !important;\n  -webkit-text-fill-color: #172c23 !important;\n  text-shadow: none !important;\n}\nhtml body [role="option"]:hover,\nhtml body [role="option"][aria-selected="true"],\nhtml body [role="option"][aria-focused="true"] {\n  background-color: #dbead8 !important;\n}\n</style>\n', unsafe_allow_html=True)
 # ==========================================================
 # 2. SUPABASE
 # ==========================================================
@@ -1089,321 +1037,393 @@ if menu == "📊 Monitoreo Total":
     except Exception as e:
         st.error(f"Error al obtener pronóstico: {e}")
 elif menu == "🌧️ Pluviómetro":
-    st.header("🌧️ Pluviómetro Digital")
-    # Se usa el espaciado adaptable general.
+    from datetime import date, datetime, timedelta, timezone
+    import calendar
+    import math
+    from collections import defaultdict
+
+    def pluvio_daily_api(payload, start, end):
+        if payload.get("utc_offset_seconds") != -10800:
+            raise ValueError("Zona horaria inesperada")
+        if payload.get("daily_units", {}).get("precipitation_sum") != "mm":
+            raise ValueError("Unidad de precipitación inesperada")
+        daily = payload["daily"]
+        times, amounts = daily["time"], daily["precipitation_sum"]
+        if len(times) != len(amounts):
+            raise ValueError("Serie diaria irregular")
+        result = {}
+        seen = set()
+        for stamp, amount in zip(times, amounts):
+            d = date.fromisoformat(stamp)
+            if d in seen:
+                raise ValueError("Fecha duplicada")
+            seen.add(d)
+            value = pluvio_mm(amount)
+            if start <= d <= end and value is not None:
+                result[d] = value
+        return result
+
+    def pluvio_merge(archive, recent, today):
+        # Archivo hasta D-8 inclusive, pronóstico desde D-7; reciente cubre huecos
+        # del archivo (si los hay) sin sumar el mismo día dos veces.
+        return {d: v for d, v in {**recent, **archive}.items() if d < today}
+
+    def pluvio_seven(values, today):
+        days = [today-timedelta(days=i) for i in range(7, 0, -1)]
+        return {d:values[d] for d in days if d in values}
+
+
+    PLUVIO_LEGACY = {"🤖 Auto diario", "📡 Satelital"}
+    PLUVIO_PREFIX = "Modelo OM | "
+    PLUVIO_TZ = timezone(timedelta(hours=-3))
+
+    def pluvio_mm(value):
+        try:
+            n = float(value)
+            return n if math.isfinite(n) and n >= 0 else None
+        except (TypeError, ValueError, OverflowError):
+            return None
+
+    def pluvio_date(value):
+        try:
+            return date.fromisoformat(str(value))
+        except (TypeError, ValueError):
+            return None
+
+    def pluvio_source(lote):
+        if lote in PLUVIO_LEGACY or not lote:
+            return "Histórico sin verificar"
+        if lote.startswith(PLUVIO_PREFIX):
+            return "Estimación Open-Meteo"
+        return "Medición manual"
+
+    def pluvio_daily(rows, lote, today):
+        groups = defaultdict(list)
+        for row in rows:
+            if row.get("lote") != lote:
+                continue
+            d = pluvio_date(row.get("fecha"))
+            if d is not None and d <= today:
+                groups[d].append(pluvio_mm(row.get("mm")))
+        valid, conflicts = {}, []
+        for d, amounts in groups.items():
+            if None in amounts or len(amounts) != 1:
+                conflicts.append(d)
+            else:
+                valid[d] = amounts[0]
+        return valid, sorted(conflicts)
+
+    def pluvio_hourly(payload):
+        if payload.get("utc_offset_seconds") != -10800:
+            raise ValueError("Zona horaria inesperada")
+        if payload.get("hourly_units", {}).get("precipitation") != "mm":
+            raise ValueError("Unidad de precipitación inesperada")
+        h = payload["hourly"]
+        times, amounts = h["time"], h["precipitation"]
+        if len(times) != len(amounts):
+            raise ValueError("Serie horaria incompleta")
+        result = {}
+        for stamp, amount in zip(times, amounts):
+            t = datetime.fromisoformat(stamp)
+            if t.tzinfo is not None or t.minute or t.second or t in result:
+                raise ValueError("Serie horaria irregular")
+            result[t] = pluvio_mm(amount)
+        return result
+
+    def pluvio_sum(hours, d, now):
+        # La precipitación de la hora H corresponde a la hora que termina en H.
+        if now.tzinfo is None:
+            raise ValueError("Se requiere hora con zona horaria")
+        now = now.astimezone(PLUVIO_TZ).replace(tzinfo=None)
+        start = datetime.combine(d, datetime.min.time())
+        end = min(start + timedelta(days=1), now.replace(minute=0, second=0, microsecond=0))
+        count = max(0, int((end - start).total_seconds() // 3600))
+        values = [hours.get(start + timedelta(hours=i)) for i in range(1, count+1)]
+        n = sum(v is not None for v in values)
+        total = round(sum(v for v in values if v is not None), 2) if n == count and count else None
+        return total, n, count
+
+    def pluvio_point(lat, lon):
+        a, b = float(lat), float(lon)
+        if not (-90 <= a <= 90 and -180 <= b <= 180):
+            raise ValueError("Coordenadas inválidas")
+        return f"{PLUVIO_PREFIX}{a:.3f},{b:.3f}"
+
+    # AG PLUVIOMETRO V3.2
     import pandas as pd
     import requests
-    from datetime import datetime, timedelta, timezone
+    import plotly.graph_objects as go
     import io
 
-    # ==========================================================
-    # 🤖 AUTO REGISTRO (UNA VEZ POR DÍA)
-    # ==========================================================
-    if "auto_last_run" not in st.session_state:
-        st.session_state.auto_last_run = None
-    
-    hoy_str = datetime.now().strftime("%Y-%m-%d")
+    st.header("🌧️ Pluviómetro digital")
+    st.caption("Lluvia medida y estimada, siempre por separado · Hora argentina (UTC−3)")
+    pluvio_now = datetime.now(PLUVIO_TZ)
+    pluvio_today = pluvio_now.date()
+    pluvio_uid = st.session_state.user_id
+    if not pluvio_uid:
+        st.error("Iniciá sesión para consultar o modificar tus registros.")
+        st.stop()
+    if st.session_state.get("pluvio_v32_owner") != pluvio_uid:
+        for k in list(st.session_state.keys()):
+            if k.startswith(("pluvio_v32_", "pluvio_confirm_", "pluvio_delete_")):
+                del st.session_state[k]
+        st.session_state.pluvio_v32_owner = pluvio_uid
 
-    if st.session_state.auto_last_run != hoy_str:
+    def pluvio_table():
+        return supabase.table("registros_lluvia")
+
+    def pluvio_read():
+        rows = []
+        # Lectura paginada para no limitar el historial a los primeros 1000.
+        while True:
+            batch = (pluvio_table().select("id,fecha,lote,mm")
+                     .eq("productor_id", pluvio_uid).order("id")
+                     .range(len(rows), len(rows)+199).execute().data or [])
+            rows.extend(batch)
+            if len(batch) < 200:
+                return rows
+
+    def pluvio_existing(d, lote):
+        return (pluvio_table().select("id,mm").eq("productor_id", pluvio_uid)
+                .eq("fecha", d.isoformat()).eq("lote", lote).execute().data or [])
+
+    def pluvio_insert(d, lote, mm):
+        pluvio_table().insert({"fecha": d.isoformat(), "mm": mm, "lote": lote,
+                              "productor_id": pluvio_uid}).execute()
+
+    @st.cache_data(ttl=3600, max_entries=256, show_spinner=False)
+    def pluvio_fetch_archive(lote, start, end):
+        a,b = lote[len(PLUVIO_PREFIX):].split(",")
+        r = requests.get("https://archive-api.open-meteo.com/v1/archive",
+                         params={"latitude":float(a),"longitude":float(b),
+                                 "daily":"precipitation_sum","models":"era5",
+                                 "start_date":start.isoformat(),"end_date":end.isoformat(),
+                                 "precipitation_unit":"mm",
+                                 "timezone":"America/Argentina/Buenos_Aires"}, timeout=30)
+        r.raise_for_status()
+        return pluvio_daily_api(r.json(),start,end)
+
+    @st.cache_data(ttl=1800, max_entries=256, show_spinner=False)
+    def pluvio_fetch_recent(lote, today):
+        a,b = lote[len(PLUVIO_PREFIX):].split(",")
+        r = requests.get("https://api.open-meteo.com/v1/forecast",
+                         params={"latitude":float(a),"longitude":float(b),
+                                 "daily":"precipitation_sum","hourly":"precipitation",
+                                 "past_days":14,"forecast_days":1,
+                                 "precipitation_unit":"mm",
+                                 "timezone":"America/Argentina/Buenos_Aires"},timeout=25)
+        r.raise_for_status()
+        p = r.json()
+        daily = pluvio_daily_api(p,today-timedelta(days=14),today-timedelta(days=1))
+        # Un fallo de la serie horaria no debe invalidar los acumulados diarios.
         try:
-            lat_auto = LAT if LAT else -38.29
-            lon_auto = LON if LON else -57.55
+            hours = pluvio_hourly(p)
+        except (ValueError, KeyError, TypeError):
+            hours = {}
+        return daily, hours
 
-            url = (
-                f"https://api.open-meteo.com/v1/forecast?"
-                f"latitude={lat_auto}&longitude={lon_auto}"
-                f"&hourly=precipitation"
-                f"&timezone=America/Argentina/Buenos_Aires"
-                f"&past_days=1"
-            )
+    def pluvio_error(exc):
+        if isinstance(exc, requests.exceptions.HTTPError):
+            code = exc.response.status_code if exc.response is not None else "desconocido"
+            return f"HTTP {code}"
+        if isinstance(exc, requests.exceptions.Timeout):
+            return "tiempo de espera agotado"
+        if isinstance(exc, requests.exceptions.ConnectionError):
+            return "sin conexión"
+        return "respuesta incompleta o inesperada"
 
-            r = requests.get(url).json()
+    def pluvio_chart(x, y, labels, title, xlabel):
+        fig = go.Figure(go.Bar(x=x, y=y, customdata=labels, marker_color="#79cbbb",
+                               hovertemplate="%{x}: %{y:.1f} mm<br>%{customdata}<extra></extra>"))
+        zero_x = [a for a,b in zip(x,y) if b == 0]
+        if zero_x:
+            fig.add_trace(go.Scatter(x=zero_x,y=[0]*len(zero_x),mode="markers",
+                                      marker=dict(color="#79cbbb",size=6),
+                                      hovertemplate="%{x}: 0 mm registrados<extra></extra>"))
+        fig.update_layout(title=title, template="plotly_dark", paper_bgcolor="#142321",
+                          plot_bgcolor="#142321", font=dict(color="#e5eeea"),
+                          margin=dict(l=48,r=12,t=48,b=45), height=280, showlegend=False)
+        fig.update_xaxes(title_text=xlabel, type="category", tickfont=dict(color="#d8e6e0"),
+                         title_font=dict(color="#d8e6e0"), showgrid=False)
+        fig.update_yaxes(title_text="mm", tickfont=dict(color="#d8e6e0"),
+                         title_font=dict(color="#d8e6e0"), rangemode="tozero",
+                         gridcolor="#354844")
+        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar":False})
 
-            if "hourly" in r:
-                df_auto = pd.DataFrame({
-                    "time": pd.to_datetime(r["hourly"]["time"]),
-                    "mm": r["hourly"]["precipitation"]
-                })
-
-                ahora = datetime.now()
-                df_auto = df_auto[df_auto["time"] <= ahora]
-                mm_total = df_auto["mm"].max()
-
-                existe = supabase.table("registros_lluvia")\
-                    .select("id")\
-                    .eq("fecha", hoy_str)\
-                    .eq("productor_id", st.session_state.user_id)\
-                    .execute()
-
-                if not existe.data:
-                    supabase.table("registros_lluvia").insert({
-                        "fecha": hoy_str,
-                        "mm": float(mm_total),
-                        "lote": "🤖 Auto diario",
-                        "productor_id": st.session_state.user_id
-                    }).execute()
-
-            st.session_state.auto_last_run = hoy_str
-        except:
-            pass
-
-    # ==========================================================
-    # 📥 CARGAR DATOS
-    # ==========================================================
+    pluvio_db_ok = True
     try:
-        lat_auto = LAT if LAT else -38.29   # ← definir acá también para el bloque satelital
-        lon_auto = LON if LON else -57.55
+        pluvio_rows = pluvio_read()
+    except Exception:
+        pluvio_db_ok = False
+        pluvio_rows = []
+        st.warning("No se pudo consultar el historial manual. La estimación Open-Meteo sigue disponible.")
 
-        res = supabase.table("registros_lluvia")\
-            .select("*")\
-            .eq("productor_id", st.session_state.user_id)\
-            .execute()
+    if st.session_state.get("pluvio_v32_message"):
+        st.success(st.session_state.pop("pluvio_v32_message"))
 
-        df = pd.DataFrame(res.data) if res.data else pd.DataFrame()
+    for _r in pluvio_rows:
+        _r["lote"] = str(_r.get("lote") or "")
+        _r["fuente"] = pluvio_source(_r["lote"])
 
-        # ==========================================================
-        # 📊 MÉTRICAS
-        # ==========================================================
-        if not df.empty:
+    pluvio_manual = sorted({r["lote"] for r in pluvio_rows if r["fuente"] == "Medición manual"})
+    pluvio_model = sorted({r["lote"] for r in pluvio_rows if r["fuente"] == "Estimación Open-Meteo"})
+    pluvio_legacy = [r for r in pluvio_rows if r["fuente"] == "Histórico sin verificar"]
 
-            df['fecha'] = pd.to_datetime(df['fecha'], utc=True, errors='coerce')
-            df['mm'] = pd.to_numeric(df['mm'], errors='coerce').fillna(0)
+    st.subheader("Acumulados")
+    pluvio_source_selected = st.radio("Fuente", ["Medición manual", "Estimación Open-Meteo"], horizontal=True, index=0 if pluvio_manual else 1, key="pluvio_v32_source")
+    pluvio_is_model = pluvio_source_selected == "Estimación Open-Meteo"
+    pluvio_months = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"]
+    pluvio_ready = False
+    pluvio_values, pluvio_conflicts = {}, []
+    pluvio_limit = pluvio_today
 
-            hoy = datetime.now(timezone.utc)
-
-            df_mes = df[(df['fecha'].dt.month == hoy.month) & (df['fecha'].dt.year == hoy.year)]
-            df_año = df[df['fecha'].dt.year == hoy.year]
-
-            df_mes_dia = df_mes.groupby(df_mes['fecha'].dt.date)['mm'].sum()
-            max_dia = df_mes_dia.max() if not df_mes_dia.empty else 0
-            c1, c2, c3, c4 = st.columns(4)
-            c1.metric("💧 Este Mes", f"{df_mes['mm'].sum():.1f} mm")
-            c2.metric("📆 Acum. Anual", f"{df_año['mm'].sum():.1f} mm")
-            c3.metric("⚡ Máx. Día", f"{max_dia:.1f} mm")
-            c4.metric("📊 Registros", f"{len(df)} eventos")
-
-            df_mes['dia'] = df_mes['fecha'].dt.day
-            df_dia = df_mes.groupby('dia')['mm'].sum().reindex(range(1, 32), fill_value=0).reset_index()
-            df_dia.columns = ['Día', 'mm']
-
-            import plotly.express as px
-
-            fig = px.bar(df_dia, x='Día', y='mm', template="plotly_dark",
-                labels={'Día': 'Día del mes', 'mm': 'Precipitación (mm)'},
-                title="Lluvias del mes")
-            fig.update_layout(
-                xaxis=dict(tickmode='array', tickvals=[1, 10, 20, 30],
-                    ticktext=['1', '10', '20', '30'], tickangle=0, range=[0.5, 31.5]),
-                yaxis=dict(range=[0, 200], title="mm"),
-                bargap=0.2,
-                paper_bgcolor='rgba(0,0,0,0)',
-                plot_bgcolor='rgba(0,0,0,0)',
-                font=dict(color="#eaf2e9", family="Arial, sans-serif"),
-                height=300
-            )
-            fig.update_traces(marker_color='#9bcf83')
-            # AG PLUVIOMETRO: contraste ejes
-            fig.update_xaxes(tickfont=dict(color="#DCE6E2"), title=dict(font=dict(color="#DCE6E2")))
-            fig.update_yaxes(tickfont=dict(color="#DCE6E2"), title=dict(font=dict(color="#DCE6E2")))
-            st.plotly_chart(fig, use_container_width=True, config={'staticPlot': True})
-
-            meses_nombres = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic']
-            mensual = df_año.groupby(df_año['fecha'].dt.month)['mm'].sum().reindex(range(1, 13), fill_value=0)
-            df_anual = pd.DataFrame({'Mes': meses_nombres, 'mm': mensual.values})
-            fig2 = px.bar(df_anual, x='Mes', y='mm', template="plotly_dark",
-                text_auto='.1f', title="Lluvias anuales por mes")
-            fig2.update_layout(
-                bargap=0.2,
-                paper_bgcolor='rgba(0,0,0,0)',
-                plot_bgcolor='rgba(0,0,0,0)',
-                font=dict(color="#eaf2e9", family="Arial, sans-serif"),
-                height=300
-            )
-            fig2.update_traces(marker_color='#82bad7', textposition='outside')
-            # AG PLUVIOMETRO: contraste ejes
-            fig2.update_xaxes(tickfont=dict(color="#DCE6E2"), title=dict(font=dict(color="#DCE6E2")))
-            fig2.update_yaxes(tickfont=dict(color="#DCE6E2"), title=dict(font=dict(color="#DCE6E2")))
-            st.plotly_chart(fig2, use_container_width=True, config={'staticPlot': True})
-
-            st.divider()
-            df_excel = df.copy().sort_values('fecha', ascending=False)
-            df_excel['fecha'] = df_excel['fecha'].dt.tz_localize(None)
-
-            output = io.BytesIO()
-            with pd.ExcelWriter(output, engine='xlsxwriter') as writer:
-                df_excel[['fecha', 'lote', 'mm']].to_excel(writer, index=False)
-
-            st.download_button(
-                "📥 Descargar Excel",
-                data=output.getvalue(),
-                file_name="lluvias.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                use_container_width=True
-            )
-
+    if pluvio_is_model:
+        st.caption("Consulta automática · ERA5 histórico (~25 km) y Open-Meteo reciente. Son estimaciones de precipitación, no mediciones directas.")
+        pluvio_current = None
+        try:
+            pluvio_current = pluvio_point(LAT, LON)
+        except (ValueError, TypeError):
+            pass
+        options = list(dict.fromkeys(([pluvio_current] if pluvio_current else [])+pluvio_model))
+        if not options:
+            st.info("Configurá las coordenadas en Monitoreo Total.")
         else:
-            st.warning("⚠️ No hay datos todavía")
-
-        # ==========================================================
-        # 🛰️ REGISTRO MANUAL
-        # ==========================================================
-        st.divider()
-        st.subheader("➕ Registro Manual")
-
-        with st.form("manual"):
-            fecha = st.date_input("Fecha")
-            mm = st.number_input("mm", 0.0)
-            lote = st.text_input("Lote", "Manual")
-
-            if st.form_submit_button("Guardar"):
-                supabase.table("registros_lluvia").insert({
-                    "fecha": fecha.isoformat(),
-                    "mm": mm,
-                    "lote": lote,
-                    "productor_id": st.session_state.user_id
-                }).execute()
-                st.success("Guardado")
-                st.rerun()
-
-        # BORRAR REGISTRO
-        st.divider()
-        st.subheader("🗑️ Borrar Registro")
-
-        if not df.empty:
-            opciones = {}
-            for _, row in df.sort_values('fecha', ascending=False).iterrows():
-                try:
-                    fecha_str = pd.Timestamp(row['fecha']).strftime('%d/%m/%Y')
-                except:
-                    fecha_str = "Sin fecha"
-                key = f"{fecha_str} — {row['lote']} — {row['mm']:.1f} mm"
-                opciones[key] = row['id']
-
-            fila_sel = st.selectbox("Seleccioná el registro a eliminar:", list(opciones.keys()))
-
-            if st.button("🗑️ ELIMINAR", type="primary", use_container_width=True):
-                try:
-                    supabase.table("registros_lluvia").delete().eq("id", opciones[fila_sel]).execute()
-                    st.success("✅ Registro eliminado")
-                    st.rerun()
-                except Exception as e:
-                    st.error(f"Error: {e}")
+            pluvio_lote = st.selectbox("Punto de consulta",options,key="pluvio_v32_point")
+            pluvio_coords_ok = True
+            if pluvio_lote == pluvio_current and st.session_state.get("modo_gps", True) and not globals().get("gps_disponible",False):
+                st.warning("GPS no confirmado: verificá que el punto mostrado corresponda a tu campo.")
+                pluvio_coords_ok = st.checkbox("Usar estas coordenadas",key="pluvio_v32_confirm_"+pluvio_lote)
+            pluvio_year = st.selectbox("Año",list(range(pluvio_today.year,pluvio_today.year-5,-1)),key="pluvio_v32_model_year")
+            pluvio_month = st.selectbox("Mes",list(range(1,13)),index=pluvio_today.month-1,
+                                       format_func=lambda m:pluvio_months[m-1],key="pluvio_v32_model_month")
+            if pluvio_coords_ok:
+                if st.button("Actualizar estimación",use_container_width=True,key="pluvio_v32_refresh"):
+                    # Limpia únicamente las cachés de estas funciones.
+                    pluvio_fetch_recent.clear()
+                    pluvio_fetch_archive.clear()
+                pluvio_limit = pluvio_today-timedelta(days=1)
+                pluvio_start = date(pluvio_year,1,1)
+                pluvio_end = min(date(pluvio_year,12,31),pluvio_limit)
+                pluvio_archive_end = min(pluvio_end,pluvio_today-timedelta(days=8))
+                archive, recent, hours = {}, {}, {}
+                with st.spinner("Consultando precipitaciones de Open-Meteo..."):
+                    if pluvio_start <= pluvio_archive_end:
+                        try:
+                            archive = pluvio_fetch_archive(pluvio_lote,pluvio_start,pluvio_archive_end)
+                        except Exception as exc:
+                            st.warning("Histórico ERA5 no disponible: "+pluvio_error(exc)+". Los días faltantes no cuentan como cero.")
+                    try:
+                        recent,hours = pluvio_fetch_recent(pluvio_lote,pluvio_today)
+                    except Exception as exc:
+                        st.warning("Datos recientes no disponibles: "+pluvio_error(exc)+".")
+                pluvio_values = pluvio_merge(archive,recent,pluvio_today)
+                seven = pluvio_seven(recent,pluvio_today)
+                total_today,n,count = pluvio_sum(hours,pluvio_today,pluvio_now)
+                c1,c2 = st.columns(2)
+                c1.metric("Últimos 7 días cerrados" if len(seven)==7 else "7 días · cobertura parcial",
+                          f"{sum(seven.values()):.1f} mm" if seven else "Sin datos")
+                c2.metric("Hoy · parcial",f"{total_today:.1f} mm" if total_today is not None else "Sin datos")
+                st.caption(f"Últimos 7 días: {len(seven)}/7 con datos · Hoy: {n}/{count} horas finalizadas. Hoy no se suma al mes ni al año.")
+                if len(seven)!=7:
+                    st.warning("El acumulado de 7 días es incompleto; no equivale al total de toda la semana.")
+                if seven:
+                    days = [pluvio_today-timedelta(days=i) for i in range(7,0,-1)]
+                    pluvio_chart([d.strftime("%d/%m") for d in days],[seven.get(d) for d in days],
+                                 ["Estimación"]*len(days),"Últimos 7 días","Fecha")
+                pluvio_ready = True
+    else:
+        if pluvio_manual:
+            pluvio_lote = st.selectbox("Lote de medición",pluvio_manual,key="pluvio_v32_gauge")
+            pluvio_year = st.selectbox("Año",sorted({pluvio_today.year}|{d.year for r in pluvio_rows if r["lote"]==pluvio_lote and (d:=pluvio_date(r["fecha"])) and d<=pluvio_today},reverse=True),key="pluvio_v32_manual_year")
+            pluvio_month = st.selectbox("Mes",list(range(1,13)),index=pluvio_today.month-1,
+                                       format_func=lambda m:pluvio_months[m-1],key="pluvio_v32_manual_month")
+            pluvio_values,pluvio_conflicts = pluvio_daily(pluvio_rows,pluvio_lote,pluvio_today)
+            pluvio_ready = True
         else:
-            st.info("No hay registros para eliminar.")
+            st.info("Todavía no hay registros manuales para mostrar.")
 
-        # ==========================================================
-        # ==========================================================
-        # 📡 DESCARGA SATELITAL
-        # ==========================================================
-        st.divider()
-        st.subheader("📡 Datos Satelitales")
-        col1, col2 = st.columns(2)
+    if pluvio_ready:
+        pluvio_year_vals = {d:v for d,v in pluvio_values.items() if d.year==pluvio_year}
+        pluvio_month_vals = {d:v for d,v in pluvio_year_vals.items() if d.month==pluvio_month}
+        pluvio_days = calendar.monthrange(pluvio_year,pluvio_month)[1]
+        pluvio_elapsed = max(0,min(pluvio_days,(pluvio_limit-date(pluvio_year,pluvio_month,1)).days+1))
+        pluvio_year_elapsed = max(0,min((date(pluvio_year+1,1,1)-date(pluvio_year,1,1)).days,(pluvio_limit-date(pluvio_year,1,1)).days+1))
+        c1,c2=st.columns(2)
+        c1.metric("Acum. del mes",f"{sum(pluvio_month_vals.values()):.1f} mm" if pluvio_month_vals else "Sin datos")
+        c2.metric("Acum. del año",f"{sum(pluvio_year_vals.values()):.1f} mm" if pluvio_year_vals else "Sin datos")
+        c3,c4=st.columns(2)
+        c3.metric("Máximo diario",f"{max(pluvio_month_vals.values()):.1f} mm" if pluvio_month_vals else "—")
+        c4.metric("Días con lluvia",str(sum(v>0 for v in pluvio_month_vals.values())) if pluvio_month_vals else "—")
+        st.caption(f"Cobertura mensual: {len(pluvio_month_vals)}/{pluvio_elapsed} días · anual: {len(pluvio_year_vals)}/{pluvio_year_elapsed}. Totales de días disponibles.")
+        if len(pluvio_month_vals)<pluvio_elapsed or len(pluvio_year_vals)<pluvio_year_elapsed:
+            st.warning("Cobertura incompleta: los acumulados son parciales.")
+        if pluvio_conflicts:
+            st.warning(f"{len(pluvio_conflicts)} fechas con registros múltiples o inválidos, excluidas hasta su revisión.")
+        pluvio_chart(list(map(str,range(1,pluvio_days+1))),
+                     [pluvio_month_vals.get(date(pluvio_year,pluvio_month,d)) for d in range(1,pluvio_days+1)],
+                     ["Registro diario"]*pluvio_days,"Lluvia diaria","Día")
+        pluvio_by_month = [[v for d,v in pluvio_year_vals.items() if d.month==m] for m in range(1,13)]
+        pluvio_chart(pluvio_months,[sum(v) if v else None for v in pluvio_by_month],
+                     [f"{len(v)} días con datos" for v in pluvio_by_month],"Lluvia anual por mes","Mes")
+        st.caption("Cero registrado ≠ día sin datos.")
+        if pluvio_is_model and pluvio_year_vals:
+            # Exportación independiente de las estimaciones; sin escritura en Supabase.
+            export_rows = [{"fecha":d.isoformat(),"mm":v,"fuente":"ERA5" if d in archive else "Open-Meteo reciente","punto":pluvio_lote} for d,v in sorted(pluvio_year_vals.items())]
+            st.download_button("Descargar estimaciones del año (CSV)",pd.DataFrame(export_rows).to_csv(index=False).encode("utf-8-sig"),
+                               file_name=f"estimaciones_lluvia_{pluvio_year}.csv",mime="text/csv",use_container_width=True)
 
-        with col1:
-            if st.button("📡 Hoy"):
-                # Mantenemos el endpoint hourly para ver el detalle si hubo lluvia
-                url = f"https://api.open-meteo.com/v1/forecast?latitude={lat_auto}&longitude={lon_auto}&hourly=precipitation&past_days=1&timezone=America/Argentina/Buenos_Aires"
-                r = requests.get(url).json()
-                
-                df_sat = pd.DataFrame({
-                    "fecha": pd.to_datetime(r["hourly"]["time"]),
-                    "mm": r["hourly"]["precipitation"]
-                })
-                
-                # 1. Calculamos el total acumulado del día (Hoy)
-                # Filtramos por la fecha de hoy para evitar mezclar con las horas de ayer que trae 'past_days=1'
-                hoy_str = pd.Timestamp.now().strftime("%Y-%m-%d")
-                total_hoy = df_sat[df_sat["fecha"].dt.strftime("%Y-%m-%d") == hoy_str]["mm"].sum()
-                
-                # 2. Mostramos el total bien grande
-                st.metric(label="Total Lluvia Satelital (Hoy)", value=f"{total_hoy:.1f} mm")
-
-                # Filtramos el DF para mostrar solo las horas con lluvia en la tabla
-                df_sat_lluvia = df_sat[df_sat["mm"] > 0].copy()
-                
-                # Guardar en Supabase (usamos la fecha sin hora para el registro diario)
-                guardados = 0
-                if total_hoy > 0:
-                    existe = supabase.table("registros_lluvia")\
-                        .select("id")\
-                        .eq("fecha", hoy_str)\
-                        .eq("lote", "📡 Satelital")\
-                        .eq("productor_id", st.session_state.user_id)\
-                        .execute()
-                    
-                    if not existe.data:
-                        supabase.table("registros_lluvia").insert({
-                            "fecha": hoy_str,
-                            "mm": float(total_hoy),
-                            "lote": "📡 Satelital",
-                            "productor_id": st.session_state.user_id
-                        }).execute()
-                        guardados += 1
-
-                # Mostramos la tabla horaria por si quieres ver CUÁNDO llovió
-                if not df_sat_lluvia.empty:
-                    st.write("Detalle horario de hoy:")
-                    st.dataframe(df_sat_lluvia)
-                
-                if guardados > 0:
-                    st.success(f"✅ Registro de {total_hoy:.1f} mm guardado")
-                    st.rerun()
-                elif total_hoy > 0:
-                    st.info("ℹ️ El total de hoy ya estaba guardado")
+    st.divider()
+    st.subheader("➕ Registrar lluvia medida")
+    with st.form("pluvio_v32_manual"):
+        pluvio_fecha = st.date_input("Fecha", value=pluvio_today, max_value=pluvio_today)
+        pluvio_mm_input = st.number_input("Acumulado diario medido (mm)", min_value=0.0, step=0.1, format="%.1f")
+        pluvio_lote_input = st.selectbox("Lote", ["Crear otro lote"] + pluvio_manual)
+        pluvio_new_lote = st.text_input("Nombre del lote nuevo (si corresponde)", max_chars=120)
+        pluvio_saved = st.form_submit_button("Guardar medición", use_container_width=True, disabled=not pluvio_db_ok)
+    if pluvio_saved:
+        lote = (pluvio_new_lote if pluvio_lote_input == "Crear otro lote" else pluvio_lote_input).strip()
+        mm = pluvio_mm(pluvio_mm_input)
+        if not lote or pluvio_source(lote) != "Medición manual" or lote == "Crear otro lote" or mm is None or pluvio_fecha > pluvio_today:
+            st.error("Verificá el nombre del lote, fecha y valor. No uses nombres reservados de fuentes.")
+        else:
+            try:
+                if pluvio_existing(pluvio_fecha, lote):
+                    st.warning("Ya existe una medición para este lote y fecha. Revisala en Historial antes de reemplazarla.")
                 else:
-                    st.warning("⚠️ No se detectó lluvia hoy por satélite")
-        with col2:
-            if st.button("📡 7 días"):
-                # Usamos past_days=7 para que la API maneje internamente el historial
-                # Esto es más seguro que calcular fechas isoformat manualmente
-                url = (
-                    f"https://api.open-meteo.com/v1/forecast"
-                    f"?latitude={lat_auto}&longitude={lon_auto}"
-                    f"&daily=precipitation_sum"
-                    f"&past_days=7"  # Trae los últimos 7 días terminando ayer
-                    f"&forecast_days=0" # Le decimos que NO traiga días de pronóstico
-                    f"&timezone=America/Argentina/Buenos_Aires"
-                )
-                
-                r = requests.get(url).json()
-                
-                # Armamos el DataFrame
-                df_sat = pd.DataFrame({
-                    "fecha": r["daily"]["time"],
-                    "mm": r["daily"]["precipitation_sum"]
-                })
-                
-                # Filtramos solo los días que tuvieron lluvia
-                df_sat = df_sat[df_sat["mm"] > 0]
-                
-                # Guardar en Supabase si no existe
-                guardados = 0
-                for _, row in df_sat.iterrows():
-                    # r["daily"]["time"] ya viene en formato "YYYY-MM-DD"
-                    existe = supabase.table("registros_lluvia")\
-                        .select("id")\
-                        .eq("fecha", row["fecha"])\
-                        .eq("lote", "📡 Satelital")\
-                        .eq("productor_id", st.session_state.user_id)\
-                        .execute()
-                        
-                    if not existe.data:
-                        supabase.table("registros_lluvia").insert({
-                            "fecha": row["fecha"],
-                            "mm": float(row["mm"]),
-                            "lote": "📡 Satelital",
-                            "productor_id": st.session_state.user_id
-                        }).execute()
-                        guardados += 1
-
-                st.write(df_sat)
-                if guardados > 0:
-                    st.success(f"✅ {guardados} registros guardados")
+                    pluvio_insert(pluvio_fecha, lote, mm)
+                    st.session_state.pluvio_v32_message = "Medición guardada."
                     st.rerun()
-                else:
-                    st.info("ℹ️ No se encontraron nuevas lluvias en los últimos 7 días")               
-    except Exception as e:
-        st.error(f"Error en la descarga satelital: {e}")
+            except Exception:
+                st.error("No se pudo guardar. Consultá el historial antes de reintentar.")
+
+    st.divider()
+    st.subheader("Historial y respaldo")
+    if pluvio_model:
+        st.caption("Las estimaciones importadas anteriormente se conservan en el historial, pero no se suman a la consulta automática.")
+    if pluvio_legacy:
+        st.warning(f"Hay {len(pluvio_legacy)} registros automáticos/satelitales antiguos sin ubicación o método verificable. Se conservan, pero no se incluyen en los acumulados.")
+    if pluvio_rows:
+        with st.expander("Ver todos los registros"):
+            history = pd.DataFrame(pluvio_rows).sort_values("fecha",ascending=False,na_position="last")
+            st.dataframe(history[["fecha","lote","mm","fuente","id"]],use_container_width=True,hide_index=True)
+            excel = io.BytesIO()
+            with pd.ExcelWriter(excel,engine="xlsxwriter",engine_kwargs={"options":{"strings_to_formulas":False,"strings_to_urls":False}}) as writer:
+                history[["fecha","lote","mm","fuente","id"]].to_excel(writer,index=False,sheet_name="Historial")
+            st.download_button("Descargar historial completo (Excel)", excel.getvalue(), file_name="lluvia_historial.xlsx",
+                               mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",use_container_width=True)
+        with st.expander("Revisar / eliminar un registro"):
+            options = {str(r["id"]):f'{r["fecha"]} · {r["lote"]} · {r["mm"]} mm · ID {r["id"]}' for r in pluvio_rows}
+            selected = st.selectbox("Registro",list(options),format_func=lambda k:options[k],key="pluvio_v32_delete")
+            confirmed = st.checkbox("Confirmo que quiero eliminar este registro",key="pluvio_delete_"+selected)
+            if st.button("Eliminar registro",disabled=not confirmed):
+                try:
+                    pluvio_table().delete().eq("id",selected).eq("productor_id",pluvio_uid).execute()
+                    st.session_state.pluvio_v32_message = "Solicitud de eliminación realizada. Verificá el historial."
+                    st.rerun()
+                except Exception:
+                    st.error("No se pudo eliminar el registro.")
+    else:
+        st.caption("No hay registros guardados.")
                     
 # MENÚ: BALANCE HÍDRICO
 # ==========================================================
@@ -2496,7 +2516,6 @@ elif menu == "🛰️ Índices Satelitales":
                 gdf_prov = gdf_pais[gdf_pais[col_prov] == prov_sel]
                 folium.GeoJson(
                     gdf_prov,
-                    name="Departamentos de la provincia",
                     style_function=lambda x: {
                         'fillColor': '#333333',
                         'color': '#666666',
@@ -2508,7 +2527,6 @@ elif menu == "🛰️ Índices Satelitales":
             # Depto seleccionado resaltado
             folium.GeoJson(
                 gdf_loc,
-                name="Departamento seleccionado",
                 style_function=lambda x: {
                     'fillColor': 'transparent',
                     'color': '#00ffcc',
@@ -2529,9 +2547,7 @@ elif menu == "🛰️ Índices Satelitales":
                 tooltip=f"{depto_sel}, {prov_sel}"
             ).add_to(m)
 
-            # Control de capas compacto: todos los nombres son legibles.
-            folium.LayerControl(collapsed=True).add_to(m)
-            m.get_root().header.add_child(folium.Element('\n<style>\n.leaflet-control-layers {\n    font-family: system-ui, sans-serif;\n    color: #172c23;\n    background: #f4f7f3;\n    border-radius: 10px;\n    max-width: min(76vw, 300px);\n    box-sizing: border-box;\n}\n.leaflet-control-layers-expanded { padding: 9px 12px; }\n.leaflet-control-layers-list {max-height: 50vh; overflow-y: auto;}\n.leaflet-control-layers label {\n    display: flex;\n    align-items: center;\n    gap: 5px;\n    min-height: 30px;\n    line-height: 1.3;\n    white-space: normal;\n    overflow-wrap: anywhere;\n    font-size: 13px;\n}\n.leaflet-control-layers label > span {min-width: 0;}\n.leaflet-control-layers-toggle {width: 44px; height: 44px;}\n</style>\n'))
+            folium.LayerControl(collapsed=False).add_to(m)
             m.fit_bounds(gdf_loc.total_bounds.tolist())
 
             # Render
