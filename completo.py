@@ -1202,6 +1202,9 @@ elif menu == "🌧️ Pluviómetro":
                 height=300
             )
             fig.update_traces(marker_color='#9bcf83')
+            # AG PLUVIOMETRO: contraste ejes
+            fig.update_xaxes(tickfont=dict(color="#DCE6E2"), title=dict(font=dict(color="#DCE6E2")))
+            fig.update_yaxes(tickfont=dict(color="#DCE6E2"), title=dict(font=dict(color="#DCE6E2")))
             st.plotly_chart(fig, use_container_width=True, config={'staticPlot': True})
 
             meses_nombres = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic']
@@ -1217,6 +1220,9 @@ elif menu == "🌧️ Pluviómetro":
                 height=300
             )
             fig2.update_traces(marker_color='#82bad7', textposition='outside')
+            # AG PLUVIOMETRO: contraste ejes
+            fig2.update_xaxes(tickfont=dict(color="#DCE6E2"), title=dict(font=dict(color="#DCE6E2")))
+            fig2.update_yaxes(tickfont=dict(color="#DCE6E2"), title=dict(font=dict(color="#DCE6E2")))
             st.plotly_chart(fig2, use_container_width=True, config={'staticPlot': True})
 
             st.divider()
