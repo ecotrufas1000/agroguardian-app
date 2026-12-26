@@ -2571,7 +2571,7 @@ elif menu == "🛰️ Índices Satelitales":
                 tooltip=f"{depto_sel}, {prov_sel}"
             ).add_to(m)
 
-            folium.LayerControl(collapsed=False).add_to(m)
+            # AG MAPA SATELITAL V3.2.5: sin panel flotante de capas; las capas siguen visibles.
             m.fit_bounds(gdf_loc.total_bounds.tolist())
 
             # Render
