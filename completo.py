@@ -173,6 +173,199 @@ _AG_SESSION = "_ag_auth_v1"
 _AG_INIT = "_ag_security_initialized_v1"
 
 
+# Persistencia opcional: el navegador conserva solo un sobre cifrado de refresco.
+# No almacena la contraseña, el access token ni una identidad confiable.
+_AG_BROWSER_OP = "_ag_persist_op_v2"
+_AG_BROWSER_READY = "_ag_persist_ready_v2"
+_AG_BROWSER_META = "_ag_persist_meta_v2"
+_AG_BROWSER_NOTICE = "_ag_persist_notice_v2"
+_AG_REMEMBER_SECONDS = 7 * 24 * 60 * 60
+_AG_BROWSER_HTML = """<!doctype html><html><head><meta charset="utf-8"></head><body>
+<script>
+(function(){
+  "use strict";
+  const key = "agroguardian.session.encrypted.v2";
+  let last = "";
+  function send(type, payload){
+    window.parent.postMessage(Object.assign({isStreamlitMessage:true,type:type},payload),window.location.origin);
+  }
+  function read(){
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return null;
+    try {
+      const v = JSON.parse(raw);
+      if (v && typeof v.id === "string" && typeof v.sealed === "string" &&
+          v.id.length <= 100 && v.sealed.length <= 8192) return v;
+    } catch (_) {}
+    window.localStorage.removeItem(key);
+    return null;
+  }
+  window.addEventListener("message", function(event){
+    if(event.source !== window.parent || event.origin !== window.location.origin ||
+       !event.data || event.data.type !== "streamlit:render") return;
+    const r = event.data.args && event.data.args.request;
+    if(!r || typeof r.req !== "string" || r.req === last) return;
+    last = r.req;
+    let result = {req:r.req,ok:false,changed:false};
+    try {
+      const old = read();
+      if(r.action === "read"){
+        result.record = old;
+      } else if(r.action === "replace"){
+        window.localStorage.setItem(key,JSON.stringify(r.record));
+        result.changed = true;
+      } else if(r.action === "rotate"){
+        if(old && old.id === r.record.id && old.sealed === r.expected){
+          window.localStorage.setItem(key,JSON.stringify(r.record));
+          result.changed = true;
+        }
+      } else if(r.action === "clear"){
+        if(old && old.id === r.expected_id){
+          window.localStorage.removeItem(key);
+          result.changed = true;
+        }
+      } else if(r.action === "clear_all"){
+        window.localStorage.removeItem(key);
+        result.changed = true;
+      } else { return; }
+      result.ok = true;
+    } catch (_) {}
+    send("streamlit:setComponentValue",{value:result,dataType:"json"});
+    send("streamlit:setFrameHeight",{height:0});
+  });
+  send("streamlit:componentReady",{apiVersion:1});
+  send("streamlit:setFrameHeight",{height:0});
+})();
+</script></body></html>"""
+
+
+@st.cache_resource
+def ag_browser_component():
+    # Solo se cachea el componente estático, nunca credenciales ni usuarios.
+    import tempfile
+    from pathlib import Path
+    import streamlit.components.v1 as components
+    root = Path(tempfile.mkdtemp(prefix="ag_session_component_"))
+    (root / "index.html").write_text(_AG_BROWSER_HTML, encoding="utf-8")
+    return components.declare_component("ag_session_persistence_v2", path=str(root))
+
+
+def ag_persist_queue(action, record=None, expected=None, expected_id=None, meta=None):
+    import secrets
+    st.session_state[_AG_BROWSER_OP] = {
+        "request": {
+            "req": secrets.token_hex(16), "action": action,
+            "record": record, "expected": expected, "expected_id": expected_id,
+        },
+        "meta": meta,  # Solo memoria Python, no se envía al componente.
+    }
+
+
+def ag_persist_record(sesion, session_id, expires):
+    if sesion["proposito"] != "normal":
+        raise ValueError("Solo se recuerdan sesiones normales")
+    payload = {
+        "v": 2, "id": session_id, "uid": sesion["uid"],
+        "refresh": sesion["refresh_token"], "expires": expires,
+        "project": ag_project,
+    }
+    sealed = ag_fernet.encrypt(json.dumps(payload,separators=(",",":")).encode()).decode()
+    record = {"id": session_id, "sealed": sealed}
+    meta = {"record": record, "expires": expires, "refresh": sesion["refresh_token"]}
+    return record, meta
+
+
+def ag_persist_decode(record):
+    import time
+    if not isinstance(record, dict) or not isinstance(record.get("sealed"), str):
+        raise ValueError("Sobre inválido")
+    if len(record["sealed"]) > 8192:
+        raise ValueError("Sobre demasiado grande")
+    obj = json.loads(ag_fernet.decrypt(record["sealed"].encode(), ttl=_AG_REMEMBER_SECONDS))
+    if (obj.get("v") != 2 or obj.get("project") != ag_project
+        or obj.get("id") != record.get("id")
+        or not isinstance(obj.get("expires"), int)
+        or obj["expires"] <= int(time.time())
+        or not isinstance(obj.get("uid"), str) or not obj["uid"]
+        or not isinstance(obj.get("refresh"), str) or not obj["refresh"]):
+        raise ValueError("Sesión recordada inválida")
+    return obj
+
+
+def ag_persist_sync():
+    import time
+    meta = st.session_state.get(_AG_BROWSER_META)
+    sesion = st.session_state.get(_AG_SESSION)
+    if ag_fernet is None or not meta or not sesion or sesion["proposito"] != "normal":
+        return
+    if meta["expires"] <= int(time.time()):
+        st.session_state.pop(_AG_BROWSER_META, None)
+        ag_persist_queue("clear", expected_id=meta["record"]["id"])
+        st.rerun()
+    if meta["refresh"] != sesion["refresh_token"]:
+        record, new_meta = ag_persist_record(sesion, meta["record"]["id"], meta["expires"])
+        ag_persist_queue("rotate", record=record, expected=meta["record"]["sealed"], meta=new_meta)
+        st.rerun()
+
+
+def ag_persist_inicio():
+    """Espera un acuse del navegador antes de admitir restauración o escritura."""
+    if ag_fernet is None:
+        return
+    if not st.session_state.get(_AG_BROWSER_READY) and not st.session_state.get(_AG_BROWSER_OP):
+        ag_persist_queue("read")
+    op = st.session_state.get(_AG_BROWSER_OP)
+    if not op:
+        return
+    req = op["request"]
+    try:
+        respuesta = ag_browser_component()(request=req, key="_ag_browser_component_v2", default=None)
+    except Exception:
+        respuesta = {"req": req["req"], "ok": False, "changed": False}
+    if not isinstance(respuesta, dict) or respuesta.get("req") != req["req"]:
+        st.caption("Verificando la sesión de este navegador…")
+        if st.button("Continuar sin esperar el almacenamiento", key="_ag_browser_skip_v2"):
+            st.session_state.pop(_AG_BROWSER_OP, None)
+            st.session_state[_AG_BROWSER_READY] = True
+            st.session_state.pop(_AG_BROWSER_META, None)
+            st.session_state[_AG_BROWSER_NOTICE] = "No se confirmó el almacenamiento del navegador. Si necesitás cerrar sesión por completo y no se pudo confirmar, borrá los datos de este sitio."
+            st.rerun()
+        st.stop()
+    st.session_state.pop(_AG_BROWSER_OP, None)
+    st.session_state[_AG_BROWSER_READY] = True
+    accion = req["action"]
+    if not respuesta.get("ok"):
+        st.session_state.pop(_AG_BROWSER_META, None)
+        st.session_state[_AG_BROWSER_NOTICE] = "El navegador no permitió confirmar la sesión recordada. Podés continuar con el acceso habitual."
+        return
+    if accion == "read":
+        record = respuesta.get("record")
+        if not record:
+            return
+        try:
+            obj = ag_persist_decode(record)
+            # Se canjea el refresh token: no basta con un UID ni un JWT antiguo.
+            res = supabase.auth.refresh_session(obj["refresh"])
+            ag_guardar_sesion(res, "normal", obj["uid"])
+            st.session_state[_AG_BROWSER_META] = {
+                "record": record, "expires": obj["expires"], "refresh": obj["refresh"],
+            }
+        except Exception:
+            ag_limpiar_estado()
+            st.session_state[_AG_BROWSER_READY] = True
+            st.session_state[_AG_BROWSER_NOTICE] = "La sesión recordada venció o no pudo verificarse. Ingresá nuevamente."
+            if isinstance(record, dict) and isinstance(record.get("id"), str):
+                ag_persist_queue("clear", expected_id=record["id"])
+                st.rerun()
+    elif accion in ("replace", "rotate"):
+        if respuesta.get("changed"):
+            st.session_state[_AG_BROWSER_META] = op["meta"]
+        else:
+            # Otra pestaña cambió la sesión; no sobreescribirla.
+            st.session_state.pop(_AG_BROWSER_META, None)
+            st.session_state[_AG_BROWSER_NOTICE] = "La sesión guardada cambió en otra pestaña."
+
+
 def ag_es_clave_publica(key):
     """Clasifica la credencial; la identidad siempre se valida en Auth."""
     if not isinstance(key, str) or not key:
@@ -222,14 +415,21 @@ def ag_guardar_sesion(respuesta, proposito="normal", uid_esperado=None):
 
 
 def cerrar_sesion(globalmente=False):
+    meta = st.session_state.get(_AG_BROWSER_META)
+    error_revocacion = False
     try:
         if globalmente:
             supabase.auth.sign_out()
         else:
             supabase.auth.sign_out({"scope": "local"})
     except Exception:
-        pass  # La limpieza del servidor de Streamlit se realiza siempre.
+        error_revocacion = True
     ag_limpiar_estado()
+    st.session_state[_AG_BROWSER_READY] = True
+    if ag_fernet is not None and meta:
+        ag_persist_queue("clear", expected_id=meta["record"]["id"])
+    if error_revocacion:
+        st.session_state[_AG_BROWSER_NOTICE] = "Se cerró el acceso local, pero no se confirmó la revocación remota. Si compartís el equipo, borrá también los datos de este sitio."
     st.rerun()
 
 
@@ -258,6 +458,21 @@ except Exception:
     st.error("No se pudo inicializar la conexión segura.")
     st.stop()
 
+# Si falta la clave opcional, se conserva el inicio de sesión anterior.
+ag_fernet = None
+ag_project = str(st.secrets.get("SUPABASE_URL", "")).rstrip("/")
+try:
+    from cryptography.fernet import Fernet
+    ag_remember_key = str(st.secrets.get("AGROGUARDIAN_SESSION_KEY", "")).strip()
+    if ag_remember_key:
+        ag_fernet = Fernet(ag_remember_key.encode())
+except Exception:
+    ag_fernet = None
+
+ag_persist_inicio()
+if st.session_state.get(_AG_BROWSER_NOTICE):
+    st.warning(st.session_state.pop(_AG_BROWSER_NOTICE))
+
 st.session_state.usuario = None
 st.session_state.user_id = None
 ag_usuario_verificado = None
@@ -271,11 +486,20 @@ if ag_sesion is not None:
             respuesta, ag_sesion["proposito"], ag_sesion["uid"]
         )
     except Exception:
+        meta = st.session_state.get(_AG_BROWSER_META)
         ag_limpiar_estado()
+        st.session_state[_AG_BROWSER_READY] = True
+        if ag_fernet is not None and meta:
+            ag_persist_queue("clear", expected_id=meta["record"]["id"])
+            st.session_state[_AG_BROWSER_NOTICE] = "La sesión no pudo verificarse. Ingresá nuevamente."
+            st.rerun()
         st.warning("La sesión no pudo verificarse. Ingresá nuevamente.")
 
+if ag_usuario_verificado is not None:
+    ag_persist_sync()
 
-def login(email, password):
+
+def login(email, password, recordar=False):
     if not email.strip() or not password:
         st.error("Completá el correo y la contraseña.")
         return False
@@ -283,9 +507,21 @@ def login(email, password):
         res = supabase.auth.sign_in_with_password({"email": email.strip(), "password": password})
         ag_limpiar_estado()
         ag_guardar_sesion(res)
+        st.session_state[_AG_BROWSER_READY] = True
+        if ag_fernet is not None:
+            if recordar:
+                import secrets
+                import time
+                session_id = secrets.token_hex(16)
+                expires = int(time.time()) + _AG_REMEMBER_SECONDS
+                record, meta = ag_persist_record(st.session_state[_AG_SESSION], session_id, expires)
+                ag_persist_queue("replace", record=record, meta=meta)
+            else:
+                ag_persist_queue("clear_all")
         return True
     except Exception:
         ag_limpiar_estado()
+        st.session_state[_AG_BROWSER_READY] = True
         st.error("No se pudo iniciar sesión. Revisá tus datos o intentá más tarde.")
         return False
 
@@ -313,8 +549,12 @@ if ag_usuario_verificado is None:
         with st.form("ag_login_form", clear_on_submit=False):
             email = st.text_input("Email", key="ag_login_email")
             password = st.text_input("Contraseña", type="password", key="ag_login_password")
+            recordar = False
+            if ag_fernet is not None:
+                recordar = st.checkbox("Mantener mi sesión iniciada (7 días)", value=True,
+                                       help="Desmarcá esta opción si usás un equipo compartido.")
             ingresar = st.form_submit_button("INGRESAR", use_container_width=True)
-        if ingresar and login(email, password):
+        if ingresar and login(email, password, recordar):
             st.rerun()
 
     with tab2:
@@ -374,6 +614,7 @@ if ag_usuario_verificado is None:
                 try:
                     respuesta = supabase.auth.verify_otp({"email": email_codigo.strip(), "token": codigo.strip(), "type": "recovery"})
                     ag_limpiar_estado()
+                    st.session_state[_AG_BROWSER_READY] = True
                     ag_guardar_sesion(respuesta, "recovery")
                     st.rerun()
                 except Exception:
